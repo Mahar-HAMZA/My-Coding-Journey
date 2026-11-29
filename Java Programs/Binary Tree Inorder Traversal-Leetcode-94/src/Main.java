@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.List;
+
 class Node {
     int data;
     Node left;
@@ -9,6 +12,7 @@ class Node {
         this.right = null;
     }
 }
+
 class BinaryTree {
     int idx = -1;
 
@@ -25,14 +29,19 @@ class BinaryTree {
         return newNode;
     }
 
-    public void inorderTraversal(Node root) {
+    public List<Integer> inorderTraversal(Node root) {
+        List<Integer> list = new ArrayList<>();
+        addList(root, list);
+        return list;
+    }
+
+    public void addList(Node root, List<Integer> list) {
         if (root == null) {
             return;
         }
-
-        inorderTraversal(root.left);
-        System.out.print(root.data + " ");
-        inorderTraversal(root.right);
+        addList(root.left, list);
+        list.add(root.data);
+        addList(root.right, list);
     }
 }
 
@@ -43,8 +52,6 @@ public class Main {
         BinaryTree tree = new BinaryTree();
         Node root = tree.buildTree(arr);
 
-        System.out.print("Inorder Traversal: ");
-        tree.inorderTraversal(root);
-        System.out.println();
+        System.out.println("Inorder Traversal: " + tree.inorderTraversal(root));
     }
 }
