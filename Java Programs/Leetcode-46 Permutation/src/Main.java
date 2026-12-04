@@ -20,7 +20,7 @@ public class Main{
 
 
 
-/*import java.util.List;
+import java.util.List;
 import java.util.ArrayList;
 public class Main{
     public static void permutation(int arr[], List<Integer> nums){
@@ -41,4 +41,4 @@ public class Main{
         List<Integer> nums=new ArrayList<>();
         permutation(arr,nums);
     }
-} */
+}
